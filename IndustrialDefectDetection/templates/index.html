@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Industrial Defect Detection</title>
+
+</head>
+
+<body>
+
+    <h1>Industrial Defect Detection</h1>
+
+    <p>Upload an image to detect industrial defects.</p>
+
+    <form action="/" method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="image"
+            accept="image/*"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Detect Defects
+        </button>
+
+    </form>
+
+
+    {% if result_image %}
+
+        <hr>
+
+        <h2>Detection Result</h2>
+
+        <img
+            src="{{ url_for('static', filename='results/' + result_image) }}"
+            width="600"
+        >
+
+    {% endif %}
+
+
+    {% if detections %}
+
+        <h2>Detected Defects</h2>
+
+        {% for detection in detections %}
+
+            <p>
+                <strong>Defect:</strong>
+                {{ detection.class }}
+
+                &nbsp;&nbsp;
+
+                <strong>Confidence:</strong>
+                {{ detection.confidence }}%
+            </p>
+
+        {% endfor %}
+
+    {% elif result_image %}
+
+        <p>No defects detected.</p>
+
+    {% endif %}
+
+</body>
+</html>
